@@ -7,6 +7,7 @@ from homeassistant.core import HomeAssistant
 from .const import (
     DOMAIN,
     CONF_NIGHT_START,
+    CONF_OUTDOOR_TEMP_THRESHOLD,
     CONF_OVERHEAT,
     CONF_OVERHEAT_BOOST,
     CONF_OVERHEAT_NIGHT,
@@ -14,6 +15,7 @@ from .const import (
     CONF_RESTORE_TIME_COLD,
     CONF_RESTORE_TIME_WARM,
     DEFAULT_NIGHT_START,
+    DEFAULT_OUTDOOR_TEMP_THRESHOLD,
     DEFAULT_OVERHEAT,
     DEFAULT_OVERHEAT_BOOST,
     DEFAULT_OVERHEAT_NIGHT,
@@ -39,6 +41,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         "overheat_normal": float(cfg.get(CONF_OVERHEAT_NORMAL, default_oh)),
         "overheat_night": float(cfg.get(CONF_OVERHEAT_NIGHT, DEFAULT_OVERHEAT_NIGHT)),
         "overheat_boost": float(cfg.get(CONF_OVERHEAT_BOOST, DEFAULT_OVERHEAT_BOOST)),
+        "outdoor_temp_threshold": float(
+            cfg.get(CONF_OUTDOOR_TEMP_THRESHOLD, DEFAULT_OUTDOOR_TEMP_THRESHOLD)
+        ),
         "night_start": cfg.get(CONF_NIGHT_START, DEFAULT_NIGHT_START),
         "restore_time_cold": cfg.get(CONF_RESTORE_TIME_COLD, DEFAULT_RESTORE_TIME_COLD),
         "restore_time_warm": cfg.get(CONF_RESTORE_TIME_WARM, DEFAULT_RESTORE_TIME_WARM),

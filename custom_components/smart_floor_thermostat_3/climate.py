@@ -45,11 +45,9 @@ from .const import (
     CONF_MIN_TEMP,
     CONF_NAME,
     CONF_OUTDOOR_SENSOR,
-    CONF_OUTDOOR_TEMP_THRESHOLD,
     CONF_SENSOR,
     CONF_TARGET_TEMP_STEP,
     DEFAULT_ECO_TEMP,
-    DEFAULT_OUTDOOR_TEMP_THRESHOLD,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -101,9 +99,6 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
         self._heater_entity_id: str = cfg[CONF_HEATER]
         self._cheap_power_entity_id: str | None = cfg.get(CONF_CHEAP_POWER_SENSOR)
         self._outdoor_sensor_entity_id: str | None = cfg.get(CONF_OUTDOOR_SENSOR)
-        self._outdoor_temp_threshold: float = float(
-            cfg.get(CONF_OUTDOOR_TEMP_THRESHOLD, DEFAULT_OUTDOOR_TEMP_THRESHOLD)
-        )
 
         self._eco_temp: float = float(cfg.get(CONF_ECO_TEMP, DEFAULT_ECO_TEMP))
         self._cold_tolerance: float = float(cfg[CONF_COLD_TOLERANCE])
@@ -239,11 +234,13 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
+        shared = self.hass.data.get(DOMAIN, {}).get(self._entry_id, {})
         return {
             "effective_target": self._effective_target,
             "active_overheat": self._active_overheat,
             "cheap_power_active": self._is_cheap_power,
             "outdoor_temperature_used": self._outdoor_temp,
+            "outdoor_temp_threshold": float(shared.get("outdoor_temp_threshold", 2.0)),
             "saved_target_temp": self._saved_target_temp,
         }
 
@@ -273,12 +270,13 @@ class SmartFloorThermostat(ClimateEntity, RestoreEntity):
         current_oh = float(shared["overheat"])
         normal_oh = float(shared["overheat_normal"])
         night_oh = float(shared["overheat_night"])
+        threshold = float(shared["outdoor_temp_threshold"])
 
         if now_hm == night_start:
             if current_oh > night_oh:
                 self._set_overheat_value(night_oh)
         elif now_hm == restore_cold:
-            if self._outdoor_temp < self._outdoor_temp_threshold and current_oh < normal_oh:
+            if self._outdoor_temp < threshold and current_oh < normal_oh:
                 self._set_overheat_value(normal_oh)
         elif now_hm == restore_warm:
             if current_oh < normal_oh:

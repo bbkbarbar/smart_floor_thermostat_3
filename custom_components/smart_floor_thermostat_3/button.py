@@ -48,7 +48,9 @@ class ResetOverheatButton(ButtonEntity):
         if not shared:
             return
         shared["overheat"] = float(shared["overheat_normal"])
+        # Number entitások frissítése a felületen
         for cb in shared.get("number_callbacks", []):
             cb()
+        # Termosztát és effektív célhőmérséklet szenzor azonnali frissítése
         for cb in shared.get("callbacks", []):
             cb()

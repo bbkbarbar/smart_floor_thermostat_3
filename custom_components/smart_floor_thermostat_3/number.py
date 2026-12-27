@@ -40,16 +40,24 @@ async def async_setup_entry(
             OverheatNumber(hass, entry.entry_id, name, "overheat_normal", oh_min, oh_max),
             OverheatNumber(hass, entry.entry_id, name, "overheat_night", oh_min, oh_max),
             OverheatNumber(hass, entry.entry_id, name, "overheat_boost", boost_min, boost_max),
+            OverheatNumber(
+                hass,
+                entry.entry_id,
+                name,
+                "outdoor_temp_threshold",
+                -20.0,
+                20.0,
+                step=0.5,
+            ),
         ]
     )
 
 
 class OverheatNumber(NumberEntity, RestoreEntity):
-    """UI-ról állítható overheating érték (slider)."""
+    """UI-ról állítható érték (slider)."""
 
     _attr_has_entity_name = True
     _attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
-    _attr_native_step = 0.1
     _attr_mode = NumberMode.SLIDER
 
     def __init__(
@@ -60,6 +68,7 @@ class OverheatNumber(NumberEntity, RestoreEntity):
         key: str,
         min_val: float,
         max_val: float,
+        step: float = 0.1,
     ) -> None:
         self.hass = hass
         self._entry_id = entry_id
@@ -68,6 +77,7 @@ class OverheatNumber(NumberEntity, RestoreEntity):
         self._attr_translation_key = key
         self._attr_native_min_value = min_val
         self._attr_native_max_value = max_val
+        self._attr_native_step = step
         self._attr_device_info = {
             "identifiers": {(DOMAIN, entry_id)},
             "name": device_name,
