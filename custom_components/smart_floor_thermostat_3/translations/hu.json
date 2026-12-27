@@ -16,10 +16,10 @@
           "restore_time_warm": "Visszaállítás enyhe időben (küszöb felett)",
           "overheat": "Alapértelmezett túlfűtés (°C)",
           "overheat_night": "Éjszakai csökkentett túlfűtés (°C)",
-          "overheat_min": "Túlfűtés (csúszka) minimum (°C)",
-          "overheat_max": "Túlfűtés (csúszka) maximum (°C)",
-          "overheat_boost_min": "Boost túlfűtés (csúszka) minimum (°C)",
-          "overheat_boost_max": "Boost túlfűtés (csúszka) maximum (°C)",
+          "overheat_min": "Túlfűtés (csúszka) minimuma (°C)",
+          "overheat_max": "Túlfűtés (csúszka) maximuma (°C)",
+          "overheat_boost_min": "Boost túlfűtés (csúszka) minimuma (°C)",
+          "overheat_boost_max": "Boost túlfűtés (csúszka) maximuma (°C)",
           "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
           "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
           "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
@@ -47,10 +47,10 @@
           "restore_time_warm": "Visszaállítás enyhe időben (küszöb felett)",
           "overheat": "Alapértelmezett túlfűtés (°C)",
           "overheat_night": "Éjszakai csökkentett túlfűtés (°C)",
-          "overheat_min": "Túlfűtés (csúszka) minimum (°C)",
-          "overheat_max": "Túlfűtés (csúszka) maximum (°C)",
-          "overheat_boost_min": "Boost túlfűtés (csúszka) minimum (°C)",
-          "overheat_boost_max": "Boost túlfűtés (csúszka) maximum (°C)",
+          "overheat_min": "Túlfűtés (csúszka) minimuma (°C)",
+          "overheat_max": "Túlfűtés (csúszka) maximuma (°C)",
+          "overheat_boost_min": "Boost túlfűtés (csúszka) minimuma (°C)",
+          "overheat_boost_max": "Boost túlfűtés (csúszka) maximuma (°C)",
           "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
           "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
           "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
@@ -91,6 +91,9 @@
       },
       "overheat_boost": {
         "name": "Boost túlfűtés"
+      },
+      "outdoor_temp_threshold": {
+        "name": "Külső hőmérséklet küszöbérték"
       }
     },
     "sensor": {

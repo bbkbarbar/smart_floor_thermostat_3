@@ -12,33 +12,44 @@ from .const import (
     DOMAIN,
     CONF_CHEAP_POWER_SENSOR,
     CONF_COLD_TOLERANCE,
+    CONF_ECO_TEMP,
     CONF_HEATER,
     CONF_HOT_TOLERANCE,
     CONF_MAX_TEMP,
     CONF_MIN_CYCLE_DURATION,
     CONF_MIN_TEMP,
     CONF_NAME,
+    CONF_NIGHT_START,
+    CONF_OUTDOOR_SENSOR,
+    CONF_OUTDOOR_TEMP_THRESHOLD,
     CONF_OVERHEAT,
-    CONF_OVERHEAT_MIN,
-    CONF_OVERHEAT_MAX,
-    CONF_OVERHEAT_BOOST_MIN,
     CONF_OVERHEAT_BOOST_MAX,
+    CONF_OVERHEAT_BOOST_MIN,
+    CONF_OVERHEAT_MAX,
+    CONF_OVERHEAT_MIN,
+    CONF_OVERHEAT_NIGHT,
+    CONF_RESTORE_TIME_COLD,
+    CONF_RESTORE_TIME_WARM,
     CONF_SENSOR,
     CONF_TARGET_TEMP_STEP,
-    CONF_ECO_TEMP,
     DEFAULT_COLD_TOLERANCE,
+    DEFAULT_ECO_TEMP,
     DEFAULT_HOT_TOLERANCE,
     DEFAULT_MAX_TEMP,
     DEFAULT_MIN_CYCLE_DURATION,
     DEFAULT_MIN_TEMP,
     DEFAULT_NAME,
+    DEFAULT_NIGHT_START,
+    DEFAULT_OUTDOOR_TEMP_THRESHOLD,
     DEFAULT_OVERHEAT,
-    DEFAULT_OVERHEAT_MIN,
-    DEFAULT_OVERHEAT_MAX,
-    DEFAULT_OVERHEAT_BOOST_MIN,
     DEFAULT_OVERHEAT_BOOST_MAX,
+    DEFAULT_OVERHEAT_BOOST_MIN,
+    DEFAULT_OVERHEAT_MAX,
+    DEFAULT_OVERHEAT_MIN,
+    DEFAULT_OVERHEAT_NIGHT,
+    DEFAULT_RESTORE_TIME_COLD,
+    DEFAULT_RESTORE_TIME_WARM,
     DEFAULT_TARGET_TEMP_STEP,
-    DEFAULT_ECO_TEMP,
 )
 
 
@@ -58,9 +69,37 @@ def _build_schema(defaults: dict[str, Any]) -> vol.Schema:
             ): selector.EntitySelector(
                 selector.EntitySelectorConfig(domain="binary_sensor")
             ),
+            vol.Optional(
+                CONF_OUTDOOR_SENSOR,
+                default=defaults.get(CONF_OUTDOOR_SENSOR),
+            ): selector.EntitySelector(
+                selector.EntitySelectorConfig(domain="sensor")
+            ),
+            vol.Required(
+                CONF_OUTDOOR_TEMP_THRESHOLD,
+                default=defaults.get(
+                    CONF_OUTDOOR_TEMP_THRESHOLD, DEFAULT_OUTDOOR_TEMP_THRESHOLD
+                ),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_NIGHT_START,
+                default=defaults.get(CONF_NIGHT_START, DEFAULT_NIGHT_START),
+            ): selector.TimeSelector(),
+            vol.Required(
+                CONF_RESTORE_TIME_COLD,
+                default=defaults.get(CONF_RESTORE_TIME_COLD, DEFAULT_RESTORE_TIME_COLD),
+            ): selector.TimeSelector(),
+            vol.Required(
+                CONF_RESTORE_TIME_WARM,
+                default=defaults.get(CONF_RESTORE_TIME_WARM, DEFAULT_RESTORE_TIME_WARM),
+            ): selector.TimeSelector(),
             vol.Required(
                 CONF_OVERHEAT,
                 default=defaults.get(CONF_OVERHEAT, DEFAULT_OVERHEAT),
+            ): vol.Coerce(float),
+            vol.Required(
+                CONF_OVERHEAT_NIGHT,
+                default=defaults.get(CONF_OVERHEAT_NIGHT, DEFAULT_OVERHEAT_NIGHT),
             ): vol.Coerce(float),
             vol.Required(
                 CONF_OVERHEAT_MIN,
@@ -128,7 +167,7 @@ def _validate_ranges(user_input: dict[str, Any]) -> dict[str, str]:
 
 
 class SmartFloorThermostatConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Konfigurációs varázsló a Smart Floor Thermostat-hoz."""
+    """Konfigurációs varázsló a Smart Floor Thermostat 3-hoz."""
 
     VERSION = 1
 

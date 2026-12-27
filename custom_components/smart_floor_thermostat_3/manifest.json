@@ -5,5 +5,5 @@
   "config_flow": true,
   "documentation": "https://github.com/bbkbarbar/smart_floor_thermostat_3",
   "iot_class": "local_polling",
-  "version": "3.0.1"
+  "version": "3.0.2"
 }

@@ -91,6 +91,9 @@
       },
       "overheat_boost": {
         "name": "Boost overheating"
+      },
+      "outdoor_temp_threshold": {
+        "name": "Outdoor temperature threshold"
       }
     },
     "sensor": {
