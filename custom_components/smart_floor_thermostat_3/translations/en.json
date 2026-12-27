@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Floor Thermostat 3",
+        "description": "Configure the entities, outdoor temperature threshold, and scheduling parameters.",
+        "data": {
+          "name": "Thermostat name",
+          "target_sensor": "Indoor temperature sensor",
+          "heater": "Heater switch (switch / input_boolean)",
+          "cheap_power_sensor": "Cheap tariff indicator (binary_sensor)",
+          "outdoor_sensor": "Outdoor temperature sensor (0 °C fallback)",
+          "outdoor_temp_threshold": "Outdoor temperature threshold (°C)",
+          "night_start": "Night reduction start time",
+          "restore_time_cold": "Restore time when cold (below threshold)",
+          "restore_time_warm": "Restore time when mild (at/above threshold)",
+          "overheat": "Default overheating (°C)",
+          "overheat_night": "Night reduced overheating (°C)",
+          "overheat_min": "Overheating minimum (slider) (°C)",
+          "overheat_max": "Overheating maximum (slider) (°C)",
+          "overheat_boost_min": "Boost overheating minimum (slider) (°C)",
+          "overheat_boost_max": "Boost overheating maximum (slider) (°C)",
+          "cold_tolerance": "Cold tolerance / turn-on hysteresis (°C)",
+          "hot_tolerance": "Hot tolerance / turn-off hysteresis (°C)",
+          "min_cycle_duration": "Minimum cycle duration (seconds)",
+          "min_temp": "Minimum target temperature (°C)",
+          "max_temp": "Maximum target temperature (°C)",
+          "target_temp_step": "Temperature step (°C)",
+          "eco_temp": "ECO target temperature (°C)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Modify settings",
+        "data": {
+          "name": "Thermostat name",
+          "target_sensor": "Indoor temperature sensor",
+          "heater": "Heater switch (switch / input_boolean)",
+          "cheap_power_sensor": "Cheap tariff indicator (binary_sensor)",
+          "outdoor_sensor": "Outdoor temperature sensor (0 °C fallback)",
+          "outdoor_temp_threshold": "Outdoor temperature threshold (°C)",
+          "night_start": "Night reduction start time",
+          "restore_time_cold": "Restore time when cold (below threshold)",
+          "restore_time_warm": "Restore time when mild (at/above threshold)",
+          "overheat": "Default overheating (°C)",
+          "overheat_night": "Night reduced overheating (°C)",
+          "overheat_min": "Overheating minimum (slider) (°C)",
+          "overheat_max": "Overheating maximum (slider) (°C)",
+          "overheat_boost_min": "Boost overheating minimum (slider) (°C)",
+          "overheat_boost_max": "Boost overheating maximum (slider) (°C)",
+          "cold_tolerance": "Cold tolerance / turn-on hysteresis (°C)",
+          "hot_tolerance": "Hot tolerance / turn-off hysteresis (°C)",
+          "min_cycle_duration": "Minimum cycle duration (seconds)",
+          "min_temp": "Minimum target temperature (°C)",
+          "max_temp": "Maximum target temperature (°C)",
+          "target_temp_step": "Temperature step (°C)",
+          "eco_temp": "ECO target temperature (°C)"
+        }
+      }
+    }
+  },
+  "error": {
+    "invalid_temp_range": "Minimum temperature must be lower than maximum temperature!"
+  },
+  "entity": {
+    "climate": {
+      "smart_floor_thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Normal",
+              "eco": "Eco",
+              "boost": "Boost (higher overheating)"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "overheat": {
+        "name": "Overheating"
+      },
+      "overheat_normal": {
+        "name": "Normal overheating"
+      },
+      "overheat_night": {
+        "name": "Night overheating"
+      },
+      "overheat_boost": {
+        "name": "Boost overheating"
+      }
+    },
+    "sensor": {
+      "effective_target": {
+        "name": "Effective target temperature"
+      }
+    },
+    "button": {
+      "reset_overheat": {
+        "name": "Reset normal overheating"
+      }
+    },
+    "time": {
+      "night_start": {
+        "name": "Night reduction time"
+      },
+      "restore_time_cold": {
+        "name": "Restore time (cold)"
+      },
+      "restore_time_warm": {
+        "name": "Restore time (mild)"
+      }
+    }
+  }
+}

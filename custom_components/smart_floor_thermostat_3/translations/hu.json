@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Okos padlófűtés termosztát 3",
+        "description": "Add meg a vezérléshez használt entitásokat, a külső hőmérséklet-küszöböt és az ütemezési paramétereket.",
+        "data": {
+          "name": "Termosztát neve",
+          "target_sensor": "Belső hőmérséklet-szenzor",
+          "heater": "Kazán kapcsoló (switch / input_boolean)",
+          "cheap_power_sensor": "Kedvező árszabású időszak jelző (binary_sensor)",
+          "outdoor_sensor": "Külső hőmérséklet-szenzor (hiány/hiba esetén 0 °C)",
+          "outdoor_temp_threshold": "Külső hőmérséklet küszöbérték (°C)",
+          "night_start": "Éjszakai csökkentés időpontja",
+          "restore_time_cold": "Visszaállítás hideg időben (küszöb alatt)",
+          "restore_time_warm": "Visszaállítás enyhe időben (küszöb felett)",
+          "overheat": "Alapértelmezett túlfűtés (°C)",
+          "overheat_night": "Éjszakai csökkentett túlfűtés (°C)",
+          "overheat_min": "Túlfűtés (csúszka) minimum (°C)",
+          "overheat_max": "Túlfűtés (csúszka) maximum (°C)",
+          "overheat_boost_min": "Boost túlfűtés (csúszka) minimum (°C)",
+          "overheat_boost_max": "Boost túlfűtés (csúszka) maximum (°C)",
+          "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
+          "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
+          "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
+          "min_temp": "Minimum célhőmérséklet (°C)",
+          "max_temp": "Maximum célhőmérséklet (°C)",
+          "target_temp_step": "Hőmérséklet lépésköz (°C)",
+          "eco_temp": "ECO célhőmérséklet (°C)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Beállítások módosítása",
+        "data": {
+          "name": "Termosztát neve",
+          "target_sensor": "Belső hőmérséklet-szenzor",
+          "heater": "Kazán kapcsoló (switch / input_boolean)",
+          "cheap_power_sensor": "Kedvező árszabású időszak jelző (binary_sensor)",
+          "outdoor_sensor": "Külső hőmérséklet-szenzor (hiány/hiba esetén 0 °C)",
+          "outdoor_temp_threshold": "Külső hőmérséklet küszöbérték (°C)",
+          "night_start": "Éjszakai csökkentés időpontja",
+          "restore_time_cold": "Visszaállítás hideg időben (küszöb alatt)",
+          "restore_time_warm": "Visszaállítás enyhe időben (küszöb felett)",
+          "overheat": "Alapértelmezett túlfűtés (°C)",
+          "overheat_night": "Éjszakai csökkentett túlfűtés (°C)",
+          "overheat_min": "Túlfűtés (csúszka) minimum (°C)",
+          "overheat_max": "Túlfűtés (csúszka) maximum (°C)",
+          "overheat_boost_min": "Boost túlfűtés (csúszka) minimum (°C)",
+          "overheat_boost_max": "Boost túlfűtés (csúszka) maximum (°C)",
+          "cold_tolerance": "Bekapcsolási hiszterézis / cold_tolerance (°C)",
+          "hot_tolerance": "Kikapcsolási hiszterézis / hot_tolerance (°C)",
+          "min_cycle_duration": "Minimális kapcsolási időköz (másodperc)",
+          "min_temp": "Minimum célhőmérséklet (°C)",
+          "max_temp": "Maximum célhőmérséklet (°C)",
+          "target_temp_step": "Hőmérséklet lépésköz (°C)",
+          "eco_temp": "ECO célhőmérséklet (°C)"
+        }
+      }
+    }
+  },
+  "error": {
+    "invalid_temp_range": "A minimum hőmérsékletnek kisebbnek kell lennie a maximum hőmérsékletnél!"
+  },
+  "entity": {
+    "climate": {
+      "smart_floor_thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "Normál",
+              "eco": "Eco",
+              "boost": "Boost (magasabb túlfűtés)"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "overheat": {
+        "name": "Túlfűtés"
+      },
+      "overheat_normal": {
+        "name": "Normál túlfűtés"
+      },
+      "overheat_night": {
+        "name": "Éjszakai túlfűtés"
+      },
+      "overheat_boost": {
+        "name": "Boost túlfűtés"
+      }
+    },
+    "sensor": {
+      "effective_target": {
+        "name": "Effektív célhőmérséklet"
+      }
+    },
+    "button": {
+      "reset_overheat": {
+        "name": "Normál túlfűtés visszaállítása"
+      }
+    },
+    "time": {
+      "night_start": {
+        "name": "Éjszakai csökkentés ideje"
+      },
+      "restore_time_cold": {
+        "name": "Visszaállítás hideg időben"
+      },
+      "restore_time_warm": {
+        "name": "Visszaállítás enyhe időben"
+      }
+    }
+  }
+}
