@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "climate": {
+      "room_thermostat": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "none": "mdi:thermostat",
+              "eco": "mdi:leaf",
+              "away": "mdi:account-arrow-right",
+              "ventilation": "mdi:window-open-variant",
+              "night": "mdi:weather-night",
+              "boost": "mdi:rocket-launch"
+            }
+          }
+        }
+      }
+    }
+  }
+}
